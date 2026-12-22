@@ -26,11 +26,13 @@ install.packages("Rducksassy")
 Source installation builds the bundled Ducksassy extension with Rust and Cargo
 >= 1.91, CMake >= 3.20, Python >= 3.8 and a C11 compiler. Rust dependency
 resolution is locked and offline. The package uses the stable DuckDB C extension
-API provided by `duckdb` >= 1.5.5.
+API provided by `duckdb` >= 1.5.6. On DuckDB >= 2.0.0, installation signs the
+extension with an ephemeral RSA-2048 key and loads it through a temporary local
+extension repository so `allow_unsigned_extensions` remains `false`.
 
 `rducksassy_connect()` creates an isolated DuckDB handle and loads the packaged
 extension. `rducksassy_load(con)` loads it into an existing compatible DuckDB
-DBI connection.
+DBI connection (opened with `config = rducksassy_duckdb_config()`).
 
 ## Fuzzy grep in SQL
 

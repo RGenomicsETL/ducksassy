@@ -25,6 +25,7 @@ __pycache__/
 /*.tar.gz
 /r/Rducksassy/src/build/
 /r/Rducksassy/src/ducksassy.duckdb_extension
+/r/Rducksassy/src/ducksassy.pub
 /r/Rducksassy/src/extension/rust/target/
 /*.Rcheck/
 # Untracked checkout of the RGenomicsETL/community-extensions fork.

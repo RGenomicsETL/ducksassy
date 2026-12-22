@@ -58,12 +58,14 @@ jobs:
       - name: Build the webR side module
         run: |
           rustup target add wasm32-unknown-emscripten
+          Rscript -e 'if (!requireNamespace("openssl", quietly = TRUE)) install.packages("openssl")'
           make r-bootstrap
           cd r/Rducksassy
           export R_HOME="$(R RHOME)"
           emconfigure ./configure --build="$(gcc -dumpmachine)" \
             --host=wasm32-unknown-emscripten ac_cv_func_getrandom=no
           test -s src/ducksassy.duckdb_extension
+          test -s src/ducksassy.pub
           grep -a -q 'ducksassy_init_c_api' src/ducksassy.duckdb_extension
           grep -a -q 'linux_i686_musl' src/ducksassy.duckdb_extension
       - uses: actions/upload-artifact@v4

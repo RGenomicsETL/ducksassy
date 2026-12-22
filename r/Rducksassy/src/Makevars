@@ -1,5 +1,6 @@
 all:
 	@test -f ducksassy.duckdb_extension
+	@test -f ducksassy.pub
 
 clean:
-	rm -f ducksassy.duckdb_extension
+	rm -f ducksassy.duckdb_extension ducksassy.pub

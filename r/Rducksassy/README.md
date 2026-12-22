@@ -16,11 +16,13 @@ install.packages("Rducksassy")
 Source installation builds the bundled Ducksassy extension with Rust and Cargo
 \>= 1.91, CMake \>= 3.20, Python \>= 3.8 and a C11 compiler. Rust dependency
 resolution is locked and offline. The package uses the stable DuckDB C extension
-API provided by `duckdb` \>= 1.5.5.
+API provided by `duckdb` \>= 1.5.6. On DuckDB \>= 2.0.0, installation signs the
+extension with an ephemeral RSA-2048 key and loads it through a temporary local
+extension repository so `allow_unsigned_extensions` remains `false`.
 
 `rducksassy_connect()` creates an isolated DuckDB handle and loads the packaged
 extension. `rducksassy_load(con)` loads it into an existing compatible DuckDB
-DBI connection.
+DBI connection (opened with `config = rducksassy_duckdb_config()`).
 
 ## Fuzzy grep in SQL
 
@@ -79,10 +81,10 @@ DBI::dbGetQuery(con, "
 #> 1    exact           0          2        9             0           7    0
 #> 2 one_edit           0          2        9             0           7    1
 #> 3 one_edit           0          3       10             0           7    1
-#>   strand  cigar
-#> 1      +     7=
-#> 2      + 2=1X4=
-#> 3      - 2=1X4=
+#>   strand  cigar cigar_ops
+#> 1      +     7=      NULL
+#> 2      + 2=1X4=      NULL
+#> 3      - 2=1X4=      NULL
 ```
 
 DuckHTS can supply FASTA, FASTQ and BAM rows directly. Install its signed

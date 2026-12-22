@@ -4,21 +4,32 @@
 \alias{rducksassy_load}
 \title{Load Ducksassy into a DuckDB connection}
 \usage{
-rducksassy_load(con)
+rducksassy_load(con, extension_path = NULL, home_registry = FALSE)
 }
 \arguments{
-\item{con}{A DuckDB DBI connection.}
+\item{con}{A DuckDB DBI connection (for example opened with
+\code{duckdb::duckdb(config = rducksassy_duckdb_config(), shared_home = FALSE)}).}
+
+\item{extension_path}{Optional path to a locally built \code{ducksassy} extension
+file. When \code{NULL}, uses the extension bundled with Rducksassy.}
+
+\item{home_registry}{\code{TRUE} to allow a temporary repository record below
+\verb{~/.duckdb/extension_repositories} on a DuckDB 2.0+ connection opened
+without \code{\link[=rducksassy_duckdb_config]{rducksassy_duckdb_config()}}.}
 }
 \value{
 \code{con}, invisibly.
 }
 \description{
 Loads the extension bundled with Rducksassy into an existing compatible
-DuckDB DBI connection.
+DuckDB DBI connection. On DuckDB 2.0.0 and later, the installation-signed
+bundled extension is loaded through a temporary local extension repository
+with signature verification enabled. On DuckDB 1.5.6, it is loaded directly
+into a connection that allows unsigned extensions.
 }
 \examples{
 driver <- duckdb::duckdb(
-  config = list(allow_unsigned_extensions = "true"),
+  config = rducksassy_duckdb_config(),
   shared_home = FALSE
 )
 con <- DBI::dbConnect(driver)

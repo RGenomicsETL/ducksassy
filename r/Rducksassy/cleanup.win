@@ -1,2 +1,2 @@
 #!/bin/sh
-rm -f src/ducksassy.duckdb_extension
+rm -f src/ducksassy.duckdb_extension src/ducksassy.pub

@@ -25,9 +25,10 @@ Depends:
     R (>= 4.1.0)
 Imports:
     DBI,
-    duckdb (>= 1.5.5)
+    duckdb (>= 1.5.6),
+    openssl
 URL: https://github.com/RGenomicsETL/ducksassy,
     https://rgenomicsetl.github.io/ducksassy/
 BugReports: https://github.com/RGenomicsETL/ducksassy/issues
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

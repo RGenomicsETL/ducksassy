@@ -21,8 +21,10 @@ A live DuckDB DBI connection. Disconnect it with
 }
 \description{
 Creates an isolated DuckDB database handle, opens a DBI connection, and
-loads the extension bundled with Rducksassy. The database handle permits
-unsigned extensions because locally built DuckDB extensions are not signed.
+loads the extension bundled with Rducksassy. On DuckDB 2.0.0 and later, the
+installation-signed extension is verified and loaded through a temporary
+local extension repository without enabling unsigned extensions. On DuckDB
+1.5.6, unsigned extension loading is enabled for the locally built extension.
 }
 \examples{
 con <- rducksassy_connect()

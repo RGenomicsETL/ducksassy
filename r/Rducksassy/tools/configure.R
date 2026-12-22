@@ -115,6 +115,9 @@ if (wasm) {
 run("cmake", cmake_args)
 # One backend at a time; each Cargo build uses at most two jobs.
 run("cmake", c("--build", build, "--target", "ducksassy", "--parallel", "1"))
-if (!file.copy(file.path(build, "ducksassy.duckdb_extension"), "src", overwrite = TRUE)) {
-  stop("Could not stage the built extension")
-}
+source(file.path("R", "extension_metadata.R"))
+rducksassy_sign_extension(
+  in_file = file.path(build, "ducksassy.duckdb_extension"),
+  out_file = file.path("src", "ducksassy.duckdb_extension"),
+  public_key_file = file.path("src", "ducksassy.pub")
+)

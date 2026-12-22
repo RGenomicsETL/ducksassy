@@ -30,6 +30,7 @@ reference:
   - title: Open a connection
     contents:
       - rducksassy_connect
+      - rducksassy_duckdb_config
   - title: Load into an existing connection
     contents:
       - rducksassy_load
